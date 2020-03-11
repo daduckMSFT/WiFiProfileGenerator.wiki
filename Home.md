@@ -1,1 +1,1 @@
-Welcome to the WiFiProfileGenerator wiki!
+Hello! There are some links to the functions (for the iOS page, and the Android/Windows page) on the right! 
