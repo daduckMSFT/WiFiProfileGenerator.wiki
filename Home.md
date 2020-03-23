@@ -15,8 +15,6 @@
   
 ## Function interaction
 
-[Back to top](#table-of-contents)
-
 First and foremost - the same functions are defined in both pages, although both pages work a tad differently. I utilized a few important things that are necessary to get this working well..
 * A global variable called ```pagePlatform``` - this is just at the top of the ```<script>``` block. The values of this can be ***iOS*** or ***AndroidWindows*** - they're both there, but one is commented out and invalid if it's the wrong page. 
 * We utilize functions that are used when you take actions on the page. For example, when you go from a WPA2 network (where you can type in a Passphrase) - this needs to remove the passphrase in the generated profile, and it needs to DISABLE the passphrase input form so a user can't type one in accidentally. 
