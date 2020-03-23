@@ -70,25 +70,25 @@ I used jQuery because it simplifies the operations I'm doing. We have the below 
 - **inputText**
 
     ```javascript
-      function inputText(input,dest,dest2=0) {
+      function inputText(input,targetElementId,optElementId=0) {
           $( input )
           .keyup(function(){
               var value = $( input ).val();
-              changeText(value, dest);
-              changeColor('aqua',dest);
-              if (dest2 != 0) {
-              changeText(value, dest2);
-              changeColor('aqua',dest2);
+              changeText(value, targetElementId);
+              changeColor('aqua',targetElementId);
+              if (optElementId != 0) {
+              changeText(value, optElementId);
+              changeColor('aqua',optElementId);
               };
           });
       };
     ```
 
-1. **inputText** can receive three parameters - input, dest, and dest2.
-    dest2 is optional so it is set to a value of 0 by default. 
+1. **inputText** can receive three parameters - input, targetElementId, and optElementId.
+    optElementId is optional so it is set to a value of 0 by default. 
     1. The first one is the input (it identifies which form you are entering data into - *aka, is it the SSID, or the Passphrase?*).
     2. The second one is the destination element ID (where the data you enter is written to)
-    3. The third one is the optional destination output (if it writes to the same field twice - the "**Display Name**" for iOS writes to both a "**outputDisplayName**" and "**bottomDisplayName**" span element at the bottom)
+    3. The third one is the optional destination element ID (if it writes to the same field twice - the "**Display Name**" for iOS writes to both a "**outputDisplayName**" and "**bottomDisplayName**" span element at the bottom)
 
 ***There is a function called pageLoad, which you can send a parameter. Android and Windows convert what you type into hexadecimal characters as well, in real-time, so this will call the readHex and toHex functions.***
 
@@ -119,17 +119,17 @@ This is here purely to ensure that the data you enter into the forms fields goes
 I added these two functions simply to clean-up my code.
 
 ```javascript
-      var changeColor = function(desiredColor,dest) {
-          $( dest ).css('color', desiredColor);
+      var changeColor = function(desiredColor,targetElementId) {
+          $( targetElementId ).css('color', desiredColor);
       };
 
-      var changeText = function (desiredValue,dest) {
-          $( dest ).text( desiredValue );
+      var changeText = function (desiredValue,targetElementId) {
+          $( targetElementId ).text( desiredValue );
       };
 ```
 
 These can be called elsewhere in the page and by other functions.
-You specify the desired text value, or color, and the destination. This will adjust the element text properties (for text) and the element's css properties (aka, text color). 
+You specify the desired text value, or color, and the desired element ID. This will adjust the element text properties (for text) and the element's css properties (aka, text color). 
 
 We'll see these in the [changeValue function](#changevalue-function) next!
 
@@ -150,29 +150,29 @@ This is a bit complicated one, but I break these down. NOTE - we also call the [
 This will make sense once we look at the function, which is here!
  
 ```javascript
-      function changeValue(destination,value,color,destination2=0,value2=0) {
-          var dest = document.getElementById(destination);
+      function changeValue(targetElementId,targetElementIdValue,color,optElementId=0,optElementIdValue=0) {
+          var dest = document.getElementById(targetElementId);
           changeColor(color,dest);
-          changeText(value,dest);
-          if (destination2 != 0) {
-            var dest2 = document.getElementById(destination2);
-            changeText(value2,dest2);
-            changeColor(color,dest2);};
+          changeText(targetElementIdValue,dest);
+          if (optElementIdValue != 0) {
+            var optionalTarget = document.getElementById(optElementId);
+            changeText(optElementIdValue,optionalTarget);
+            changeColor(color,optionalTarget);};
       };
 ```
 
 changeValue accepts (5) parameters - (3) of which are optional.
 
-1. *destination* - what is the span we want to edit in the bottom?
-2. *value* - what are we setting in the span (and the generated profile)?
+1. *targetElementId* - what is the span we want to edit in the bottom?
+2. *targetElementIdValue* - what are we setting in the element with this ID?
 3. *color* - do we want it to be the aqua color (aka, are we changing the default value) or do we want it to be white?
 
 optional:
 
-1. *destination2* - is there a second field we need to modify? (eg; setting WPA / WPA2 also change the 'outputEncryption' span)
-2. *value2* - what are we putting into the second span? (eg; we're putting outputEncryption, specified above, to 'AES')
+1. *optElementId* - is there a second element we need to modify? (eg; setting WPA / WPA2 also change the 'outputEncryption' span)
+2. *optElementIdValue* - what are we putting into the second element identified above? (eg; we're putting outputEncryption, specified above, to 'AES')
 
-dest2 and value2 are "0" by default. I have some basic checking to use them when needed.
+optElementId and optElementIdValue are "0" by default. I have some basic checking to use them when needed.
 
 ***The optional parameters are used for Android and Windows mainly, but can be used for more if you wanted to adapt this to your own needs.***
 
