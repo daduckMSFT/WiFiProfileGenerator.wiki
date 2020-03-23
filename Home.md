@@ -247,7 +247,7 @@ Next up, the functions that are still important, but a bit more obscure as to wh
       }
 ```
 
-This function's job is easy - if you call it (using something such as ```html onclick="passphraseEnableDisable('enable')">```
+This function's job is easy - if you call it (using something such as ```onclick="passphraseEnableDisable('enable')">```
 It will simply set the element form for **inputPassphrase** to not be **disabled**.
 
 If you use **disable**, it will clear the existing input, output, and then disable the element. However, I don't do this as I have an [openSecurity function](#opensecurity) (seen below) that also clears the fields at the bottom.  
