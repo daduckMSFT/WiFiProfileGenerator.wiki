@@ -44,7 +44,7 @@ The content is dictated (on the radio buttons 'onClick' events, which is passed 
 
 [Back to top](#table-of-contents)
 
-Brief overview of what happens (very high level) - the input you enter into the fields (eg; SSID) or the buttons you tick, modify the default text in the "Generated Profile" at the bottom.
+The input you enter into the fields (eg; SSID) or the buttons you tick, modify the default text in the "Generated Profile" at the bottom.
 The profile at the bottom is held in a set of two elements:
 ```<pre>``` and ```<code>```. This keeps the pre-existing formatting needed.
 The contents inside of it are a default one I exported from the respective platform (iOS, I exported an empty WiFi profile from Apple Configurator, and Windows I did an empty WiFi network). 
